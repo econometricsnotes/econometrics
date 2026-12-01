@@ -42,6 +42,13 @@ for readers to think about.
 | 7 | [The Road with a Step](https://econometricsnotes.github.io/econometrics/structural-breaks-unit-roots.html) | Zivot-Andrews and breaks |
 | 8 | [Twenty States, One Question](https://econometricsnotes.github.io/econometrics/panel-unit-roots.html) | Panel unit root tests |
 
+## Part IV · Long-Run Relationships
+
+| # | Chapter | Topic |
+| --- | --- | --- |
+| 1 | [The Slow Echo](https://econometricsnotes.github.io/econometrics/ardl-bounds-test.html) | ARDL models and the bounds test |
+| 2 | [Rockets and Feathers](https://econometricsnotes.github.io/econometrics/nardl-asymmetry.html) | NARDL and asymmetric adjustment |
+
 ## Data and EViews files
 
 - [`blog_datasets.xlsx`](blog_datasets.xlsx) — every chapter in one workbook, with a README sheet describing every variable

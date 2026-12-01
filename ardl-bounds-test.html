@@ -1,0 +1,1680 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Econometric ideas explained simply, with stories, data and EViews output">
+      
+      
+        <meta name="author" content="Prof.(Dr). Santhosh Kumar P K">
+      
+      
+        <link rel="canonical" href="https://econometricsnotes.github.io/econometrics/ardl-bounds-test.html">
+      
+      
+        <link rel="prev" href="errors-fan-out.html">
+      
+      
+        <link rel="next" href="monsoon-dummy.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>The Slow Echo: ARDL and the Bounds Test - Econometrics Simplified</title>
+      
+    
+    
+      <link rel="stylesheet" href="main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Serif+4:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Serif 4";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="extra.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-slow-echo-ardl-and-the-bounds-test" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Econometrics Simplified" class="md-header__button md-logo" aria-label="Econometrics Simplified" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Econometrics Simplified
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The Slow Echo: ARDL and the Bounds Test
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="data.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Data & EViews
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="about.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="archive-2026.html" class="md-tabs__link">
+          
+  
+  
+  Archive
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="category-autocorrelation.html" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Econometrics Simplified" class="md-nav__button md-logo" aria-label="Econometrics Simplified" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    Econometrics Simplified
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & EViews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="about.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="archive-2026.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-autocorrelation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autocorrelation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-dummy-variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dummy variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-getting-started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-heteroskedasticity.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Heteroskedasticity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-measurement-error.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-model-selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-multicollinearity.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multicollinearity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-omitted-variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Omitted variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-panel-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-structural-breaks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structural breaks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-time-series.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="category-unit-roots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unit roots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+        <li class="md-nav__item">
+  <a href="#two-ideas-in-one-name" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Two ideas in one name
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#the-professor-from-shiraz-and-the-literature-student" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        The professor from Shiraz and the literature student
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#why-the-world-needed-another-cointegration-test" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Why the world needed another cointegration test
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#from-short-run-to-long-run" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        From short run to long run
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#the-same-model-wearing-its-working-clothes" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        The same model, wearing its working clothes
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#the-bounds-test-two-fences" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        The bounds test: two fences
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#the-recipe" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        The recipe
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#the-data-swarnapurs-households" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        The data: Swarnapur's households
+
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The data: Swarnapur's households">
+      <ul class="md-nav__list">
+        
+        <li class="md-nav__item">
+  <a href="#step-1-what-are-we-dealing-with" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Step 1: what are we dealing with?
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#steps-2-and-3-estimate-the-ardl" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Steps 2 and 3: estimate the ARDL
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#step-4-the-bounds-test" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Step 4: the bounds test
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#step-5-long-run-and-error-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Step 5: long run and error correction
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#step-6-is-the-model-healthy" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Step 6: is the model healthy?
+
+    </span>
+  </a>
+  
+</li>
+      </ul>
+    </nav>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#five-ways-to-get-ardl-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Five ways to get ARDL wrong
+
+    </span>
+  </a>
+  
+</li>
+        <li class="md-nav__item">
+  <a href="#the-lesson" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        The lesson
+
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="index.html" class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
+                        <time datetime="2026-12-01 00:00:00+00:00" class="md-ellipsis">December 1, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v15h3V3zm3 2 4 13 3-1-4-13zM5 5v13h3V5zM3 19v2h18v-2z"/></svg>
+                          <span class="md-ellipsis">
+                            in
+                            
+                              <a href="category-time-series.html">Time series</a>, 
+                              <a href="category-unit-roots.html">Unit roots</a></span>
+                        </div>
+                      </li>
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
+                          <span class="md-ellipsis">
+                            
+                              13 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+<h1 id="the-slow-echo-ardl-and-the-bounds-test">The Slow Echo: ARDL and the Bounds Test</h1>
+<p>When Lakshmi was promoted in March, her family did not buy a car in April. They paid off a small loan, and someone grumbled that the old scooter was fine. By August there was a new refrigerator. By the next March, the family was spending as if the higher salary had always been there, and nobody could remember living any other way.</p>
+<p>A pay rise is like a shout in a valley. You hear part of it straight away, and the rest comes back as an echo, quarter after quarter, until it fades into the new normal. Econometricians have a model built for exactly this kind of echo: the <strong>autoregressive distributed lag</strong> model, or <strong>ARDL</strong>. With it comes one of the most popular tests in applied economics, the <strong>bounds test</strong>, which asks a deceptively simple question: <em>do these variables share a long-run relationship at all?</em></p>
+<!-- more -->
+
+<div class="admonition abstract">
+<p class="admonition-title">Part IV · Long-Run Relationships · Chapter 1 of 2</p>
+<p><strong>1. ARDL and the bounds test</strong> · <a href="nardl-asymmetry.html">2. NARDL: rockets and feathers</a></p>
+<p>Data: <a href="blog_datasets.xlsx">blog_datasets.xlsx</a>, sheet <strong>P17_ardl</strong> · Simulated quarterly data, 1995Q1–2024Q4, 120 observations · <a href="blog_posts.prg">EViews program</a></p>
+<p><strong>Download this chapter's data:</strong> <a download="P17_ardl.xlsx" href="P17_ardl.xlsx"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span> P17_ardl.xlsx</a></p>
+</div>
+<h2 id="two-ideas-in-one-name">Two ideas in one name</h2>
+<p>The name sounds intimidating, but it is just two familiar ideas glued together.</p>
+<ul>
+<li><strong>Autoregressive (AR):</strong> today's consumption depends on its own past. Habits are sticky. A family that spent a lot last quarter will probably spend a lot this quarter.</li>
+<li><strong>Distributed lag (DL):</strong> the effect of income is <em>distributed</em> over time. Part of a pay rise is spent at once, part later.</li>
+</ul>
+<p>Put them together and, for consumption <span class="arithmatex">\(y_t\)</span> and income <span class="arithmatex">\(x_t\)</span>, you get an ARDL(<span class="arithmatex">\(p\)</span>, <span class="arithmatex">\(q\)</span>) model, with <span class="arithmatex">\(p\)</span> lags of <span class="arithmatex">\(y\)</span> and <span class="arithmatex">\(q\)</span> lags of <span class="arithmatex">\(x\)</span>:</p>
+<div class="arithmatex">\[
+y_t = c + \underbrace{\phi_1 y_{t-1} + \dots + \phi_p y_{t-p}}_{\text{the family's habits}} + \underbrace{\beta_0 x_t + \beta_1 x_{t-1} + \dots + \beta_q x_{t-q}}_{\text{the echo of income}} + \varepsilon_t
+\]</div>
+<p>There is nothing exotic about the estimation: it is ordinary least squares on lagged variables. The clever part is what you can <em>read out</em> of the estimates afterwards.</p>
+<p><img alt="Cartoon: the echo of a pay rise" src="ardl_cartoon_payrise.png" /></p>
+<h2 id="the-professor-from-shiraz-and-the-literature-student">The professor from Shiraz and the literature student</h2>
+<p>The modern ARDL approach is the work of three people, and two of them have stories worth telling.</p>
+<p><strong>Hashem Pesaran</strong> was born in Shiraz, Iran, in 1946. In November 1964, as a teenager, he left for England on a scholarship from Iran's central bank, Bank Markazi. He studied economics, mathematics and statistics at the University of Salford, then did a PhD at Cambridge under David Champernowne. Then came a detour that few econometricians make: he went home, became head of the Economic Research Department at the Central Bank of Iran (1974–76), and then Under-Secretary at Iran's Ministry of Education (1976–78). He came back to Cambridge, where he became a professor and a fellow of Trinity College, and later took a chair at the University of Southern California.</p>
+<p>Along the way he became the founding editor of the <em>Journal of Applied Econometrics</em>, and co-developed <strong>Microfit</strong>, an econometrics package on which many students ran their first time-series regressions. For two years (2000–02) he even worked on computerised trading systems for an investment firm in Connecticut. If anyone knew that the theory had to work on real, messy data, it was Pesaran.</p>
+<p><strong>Yongcheol Shin</strong> was born in South Korea in 1960. His first degree, in 1983, was in <strong>English literature</strong>. Only afterwards did he turn to economics, with a master's degree in Seoul and a PhD at Michigan State University in 1992, supervised by Peter Schmidt (the "S" in the <a href="kpss.html">KPSS test</a>). From 1995 to 1998 he worked as a research officer in Cambridge's Department of Applied Economics, and that is where he and Pesaran worked together on the ARDL approach to cointegration. Shakespeare to cointegration is not the usual route, but it is a reminder that you do not have to start in mathematics to end up changing econometrics.</p>
+<p>The third author, <strong>Richard J. Smith</strong>, is an econometric theorist at Cambridge. The key papers are:</p>
+<ul>
+<li>Pesaran and Shin (1999), "An autoregressive distributed lag modelling approach to cointegration analysis", in a volume marking the centenary of Ragnar Frisch, who shared the first Nobel prize in economics.</li>
+<li>Pesaran, Shin and Smith (2001), "Bounds testing approaches to the analysis of level relationships", <em>Journal of Applied Econometrics</em>. This is the paper behind the bounds test, and one of the most widely cited papers in applied econometrics.</li>
+</ul>
+<h2 id="why-the-world-needed-another-cointegration-test">Why the world needed another cointegration test</h2>
+<p>By the 1990s, economists already had tools for long-run relationships: the Engle-Granger two-step method and Johansen's system method. Both came with a strict entry rule: <strong>every variable must be I(1)</strong>. So the routine was:</p>
+<ol>
+<li>Run unit root tests on every variable.</li>
+<li>If they are all I(1), test for cointegration.</li>
+</ol>
+<p>The trouble is step 1. As we saw in <a href="dfgls-ng-perron.html">The Short-Sighted Umpire</a>, unit root tests have weak eyesight. An interest rate that is really stationary but slow-moving can easily "look" I(1); a test can just as easily wave through a real unit root. Your whole conclusion then rests on a pretest you cannot fully trust.</p>
+<p>Pesaran, Shin and Smith's idea was liberating: <strong>build a test that works whether the regressors are I(0), I(1), or a mixture.</strong> You no longer need to know for sure. The only firm rule left is: <strong>no I(2) variables</strong> (nothing that needs differencing twice).</p>
+<h2 id="from-short-run-to-long-run">From short run to long run</h2>
+<p>Suppose the family reaches a new steady state: income settles at <span class="arithmatex">\(x^*\)</span> and consumption at <span class="arithmatex">\(y^*\)</span>. Then every <span class="arithmatex">\(y_{t-i}\)</span> equals <span class="arithmatex">\(y^*\)</span> and every <span class="arithmatex">\(x_{t-j}\)</span> equals <span class="arithmatex">\(x^*\)</span>, so the ARDL equation becomes</p>
+<div class="arithmatex">\[
+y^* = c + (\phi_1 + \dots + \phi_p)\, y^* + (\beta_0 + \dots + \beta_q)\, x^*
+\]</div>
+<p>Solve for <span class="arithmatex">\(y^*\)</span>:</p>
+<div class="arithmatex">\[
+y^* = \frac{c}{1 - \sum \phi_i} + \underbrace{\frac{\sum_j \beta_j}{1 - \sum_i \phi_i}}_{\theta,\ \text{the long-run effect}} \, x^*
+\]</div>
+<p>That is the whole trick. The <strong>short-run</strong> effect of income is <span class="arithmatex">\(\beta_0\)</span>, the part of the shout you hear at once. The <strong>long-run</strong> effect <span class="arithmatex">\(\theta\)</span> adds up every echo.</p>
+<details class="note">
+<summary>A worked example with ARDL(1,1) (click to open)</summary>
+<p>Suppose <span class="arithmatex">\(y_t = 0.6\, y_{t-1} + 0.3\, x_t + 0.06\, x_{t-1} + \varepsilon_t\)</span>, with <span class="arithmatex">\(y\)</span> and <span class="arithmatex">\(x\)</span> in logs. A permanent 1% rise in income:</p>
+<ul>
+<li>in the first quarter raises consumption by <span class="arithmatex">\(0.30\%\)</span>;</li>
+<li>in the second quarter by <span class="arithmatex">\(0.6 \times 0.30 + 0.30 + 0.06 = 0.54\%\)</span>;</li>
+<li>in the third quarter by <span class="arithmatex">\(0.6 \times 0.54 + 0.36 = 0.684\%\)</span>;</li>
+<li>and in the long run by <span class="arithmatex">\(\theta = (0.30 + 0.06)/(1 - 0.6) = 0.90\%\)</span>.</li>
+</ul>
+<p>Each quarter closes 40% of the remaining gap, because <span class="arithmatex">\(1 - \phi_1 = 0.4\)</span>.</p>
+</details>
+<h2 id="the-same-model-wearing-its-working-clothes">The same model, wearing its working clothes</h2>
+<p>Rearranging the ARDL (subtract <span class="arithmatex">\(y_{t-1}\)</span> from both sides and regroup the terms) gives the <strong>error-correction form</strong>. For ARDL(1,1):</p>
+<div class="arithmatex">\[
+\Delta y_t = \underbrace{\beta_0\, \Delta x_t}_{\text{short-run reaction}} \;+\; \underbrace{\rho\, \big(y_{t-1} - \theta\, x_{t-1} - \mu\big)}_{\text{correcting yesterday's mistake}} + \varepsilon_t, \qquad \rho = -(1 - \phi_1)
+\]</div>
+<details class="note">
+<summary>Derivation (click to open)</summary>
+<p>Start from <span class="arithmatex">\(y_t = c + \phi_1 y_{t-1} + \beta_0 x_t + \beta_1 x_{t-1} + \varepsilon_t\)</span>.</p>
+<p>Subtract <span class="arithmatex">\(y_{t-1}\)</span> from both sides, and write <span class="arithmatex">\(\beta_0 x_t = \beta_0 \Delta x_t + \beta_0 x_{t-1}\)</span>:</p>
+<div class="arithmatex">\[
+\Delta y_t = c - (1 - \phi_1)\, y_{t-1} + \beta_0 \Delta x_t + (\beta_0 + \beta_1)\, x_{t-1} + \varepsilon_t
+\]</div>
+<p>Factor out <span class="arithmatex">\(-(1 - \phi_1)\)</span> from the level terms:</p>
+<div class="arithmatex">\[
+\Delta y_t = \beta_0 \Delta x_t - (1 - \phi_1)\Big[\, y_{t-1} - \frac{\beta_0 + \beta_1}{1 - \phi_1}\, x_{t-1} - \frac{c}{1 - \phi_1} \Big] + \varepsilon_t
+\]</div>
+<p>The bracket is <span class="arithmatex">\(y_{t-1} - \theta x_{t-1} - \mu\)</span>: how far consumption was from its long-run level last quarter. Nothing has been estimated differently; it is the same model, rearranged.</p>
+</details>
+<p>Think of a dog on a long elastic leash, walking beside its owner (income). The dog wanders, sniffs, gets distracted. But whenever it drifts too far, the leash pulls it back. The <strong>term in brackets</strong> is how far the dog has drifted. The <strong>speed of adjustment</strong> <span class="arithmatex">\(\rho\)</span> says how hard the leash pulls:</p>
+<ul>
+<li><span class="arithmatex">\(\rho\)</span> must be <strong>negative</strong>: above the long-run level, consumption is pulled down; below it, pulled up.</li>
+<li><span class="arithmatex">\(\rho = -0.25\)</span> means a quarter of any gap is closed each period.</li>
+<li>The <strong>half-life</strong> of a gap is <span class="arithmatex">\(\ln(0.5)/\ln(1+\rho)\)</span> periods.</li>
+<li><span class="arithmatex">\(\rho\)</span> near 0 means the leash is slack. If <span class="arithmatex">\(\rho = 0\)</span>, there is no leash at all and no long-run relationship.</li>
+</ul>
+<h2 id="the-bounds-test-two-fences">The bounds test: two fences</h2>
+<p>The test uses the <strong>conditional error-correction model</strong>, with the level terms left unrestricted. With two regressors:</p>
+<div class="arithmatex">\[
+\Delta y_t = c + \rho\, y_{t-1} + \delta_1 x_{1,t-1} + \delta_2 x_{2,t-1} + \sum_{i} a_i \Delta y_{t-i} + \sum_{j} b_j \Delta x_{1,t-j} + \sum_{j} d_j \Delta x_{2,t-j} + \varepsilon_t
+\]</div>
+<p>If there is no long-run relationship, the level terms do nothing:</p>
+<div class="arithmatex">\[
+H_0:\ \rho = \delta_1 = \delta_2 = 0 \qquad \text{(no levels relationship)}
+\]</div>
+<p>We test this with an ordinary F-test, but its distribution is not the usual F. It depends on whether the regressors are I(0) or I(1), which is exactly what we didn't want to have to know. Pesaran, Shin and Smith's solution was to compute two sets of critical values:</p>
+<ul>
+<li>a <strong>lower bound</strong>, assuming all regressors are I(0);</li>
+<li>an <strong>upper bound</strong>, assuming all regressors are I(1).</li>
+</ul>
+<p>Any mixture falls somewhere in between. So:</p>
+<p><img alt="Bounds test: the two fences" src="ardl_fences.png" /></p>
+<table>
+<thead>
+<tr>
+<th>F-statistic</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Above the upper bound, I(1)</td>
+<td>Reject <span class="arithmatex">\(H_0\)</span>: a long-run relationship exists, whatever the orders of integration</td>
+</tr>
+<tr>
+<td>Below the lower bound, I(0)</td>
+<td>Do not reject: no long-run relationship</td>
+</tr>
+<tr>
+<td>Between the bounds</td>
+<td>Inconclusive: now you <em>do</em> need to know the orders of integration</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>t-bounds test</strong> on <span class="arithmatex">\(\rho\)</span> alone backs it up. It guards against a "degenerate" case where the F-test rejects only because the <span class="arithmatex">\(x\)</span> variables are significant while <span class="arithmatex">\(\rho\)</span> is really zero.</p>
+<p>The critical values depend on <span class="arithmatex">\(k\)</span> (the number of regressors) and on how the constant and trend enter. Pesaran, Shin and Smith number the cases 1 to 5:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Deterministic terms</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>No constant, no trend</td>
+<td>Rare</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Restricted constant (inside the long-run relation)</td>
+<td>Variables with no drift</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>Unrestricted constant, no trend</strong></td>
+<td><strong>The usual choice for trending macro data</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Unrestricted constant, restricted trend</td>
+<td>Trend inside the long-run relation</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Unrestricted constant and trend</td>
+<td>Rare</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-recipe">The recipe</h2>
+<ol>
+<li><strong>Check that nothing is I(2).</strong> Unit root tests on levels and first differences.</li>
+<li><strong>Choose the lags</strong> with an information criterion (AIC or SIC), letting EViews search.</li>
+<li><strong>Estimate the ARDL.</strong></li>
+<li><strong>Bounds test.</strong> Is there a long-run relationship?</li>
+<li><strong>If yes,</strong> read the long-run coefficients and the error-correction model.</li>
+<li><strong>Diagnostics:</strong> serial correlation, heteroskedasticity, normality, stability (CUSUM).</li>
+</ol>
+<h2 id="the-data-swarnapurs-households">The data: Swarnapur's households</h2>
+<p>Swarnapur, the imaginary state we met in <a href="structural-breaks-unit-roots.html">The Road with a Step</a>, has 30 years of quarterly household data in the sheet <strong>P17_ardl</strong>:</p>
+<ul>
+<li><strong>LCONS:</strong> log of real household consumption per person</li>
+<li><strong>LINC:</strong> log of real disposable income per person</li>
+<li><strong>RATE:</strong> real interest rate on deposits (% per year)</li>
+</ul>
+<p>I built it with a true long-run income elasticity of <strong>0.90</strong> and an interest-rate effect of −0.012, and with consumption closing 30% of any gap each quarter.</p>
+<p><img alt="LCONS and LINC trend together; RATE fluctuates around its mean" src="ardl_series.png" /></p>
+<h3 id="step-1-what-are-we-dealing-with">Step 1: what are we dealing with?</h3>
+<p>Augmented Dickey-Fuller tests (SIC lag choice; trend for LCONS and LINC, constant only for RATE and for the differences):</p>
+<table>
+<thead>
+<tr>
+<th>Series</th>
+<th>Test equation</th>
+<th>ADF t-statistic</th>
+<th>Prob.</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCONS</td>
+<td>Constant and trend</td>
+<td>-2.73</td>
+<td>0.2231</td>
+<td>Unit root</td>
+</tr>
+<tr>
+<td>D(LCONS)</td>
+<td>Constant</td>
+<td>-6.82</td>
+<td>0.0000</td>
+<td>Reject unit root</td>
+</tr>
+<tr>
+<td>LINC</td>
+<td>Constant and trend</td>
+<td>-2.30</td>
+<td>0.4353</td>
+<td>Unit root</td>
+</tr>
+<tr>
+<td>D(LINC)</td>
+<td>Constant</td>
+<td>-7.46</td>
+<td>0.0000</td>
+<td>Reject unit root</td>
+</tr>
+<tr>
+<td>RATE</td>
+<td>Constant</td>
+<td>-4.26</td>
+<td>0.0005</td>
+<td>Reject unit root</td>
+</tr>
+<tr>
+<td>D(RATE)</td>
+<td>Constant</td>
+<td>-11.29</td>
+<td>0.0000</td>
+<td>Reject unit root</td>
+</tr>
+</tbody>
+</table>
+<p><em>Probabilities are MacKinnon one-sided p-values. EViews may pick slightly different lags, so its numbers can differ a little.</em></p>
+<p>LCONS and LINC are I(1). RATE is I(0). With a mixture like this, Engle-Granger and Johansen are in trouble. ARDL is not. And nothing is I(2), so we may proceed.</p>
+<h3 id="steps-2-and-3-estimate-the-ardl">Steps 2 and 3: estimate the ARDL</h3>
+<p><strong>Quick → Estimate Equation</strong>, choose <strong>ARDL</strong> as the method, type <code>lcons linc rate</code> in the dynamic specification, and allow up to 4 lags with automatic selection. Or use the command:</p>
+<p><code>equation eq17.ardl(deplags=4, reglags=4) lcons linc rate</code></p>
+<div class="highlight"><pre><span></span><code>Dependent Variable: LCONS
+Method: ARDL
+Date: 12/01/26   Time: 20:14
+Sample (adjusted): 1996Q1 2024Q4
+Included observations: 116 after adjustments
+Maximum dependent lags: 4 (Automatic selection)
+Model selection method: Akaike info criterion (AIC)
+Dynamic regressors (4 lags, automatic): LINC RATE
+Fixed regressors: C
+Number of models evaluated: 100
+Selected Model: ARDL(2, 1, 0)
+
+Variable                Coefficient   Std. Error  t-Statistic   Prob.*
+
+LCONS(-1)                  0.942339     0.086568    10.885593   0.0000
+LCONS(-2)                 -0.244195     0.065882    -3.706535   0.0003
+LINC                       0.416900     0.062074     6.716231   0.0000
+LINC(-1)                  -0.146296     0.083086    -1.760769   0.0811
+RATE                      -0.002237     0.000980    -2.281872   0.0244
+C                          0.102707     0.028269     3.633253   0.0004
+
+R-squared                  0.999606    Mean dependent var         11.543972
+Adjusted R-squared         0.999588    S.D. dependent var          0.381076
+S.E. of regression         0.007733    Akaike info criterion      -6.836349
+Sum squared resid          0.006578    Schwarz criterion          -6.693922
+Log likelihood           402.508222    Hannan-Quinn criter.       -6.778531
+F-statistic            55834.800469    Durbin-Watson stat          1.995486
+Prob(F-statistic)          0.000000
+
+*Note: p-values and any subsequent tests do not account for model
+        selection.
+</code></pre></div>
+<p>EViews compared 100 models (1 to 4 lags of LCONS, 0 to 4 lags of each regressor) and chose <strong>ARDL(2, 1, 0)</strong>: two lags of consumption, the current and one lag of income, and the current interest rate. The top five models by AIC were very close to each other:</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Model</th>
+<th>AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ARDL(2, 1, 0)</td>
+<td>-6.836349</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ARDL(2, 1, 1)</td>
+<td>-6.836229</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ARDL(2, 0, 1)</td>
+<td>-6.827064</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ARDL(2, 0, 0)</td>
+<td>-6.825795</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ARDL(3, 1, 1)</td>
+<td>-6.822387</td>
+</tr>
+</tbody>
+</table>
+<p>So don't treat ARDL(2,1,0) as a law of nature; the next few models tell the same story.</p>
+<div class="admonition warning">
+<p class="admonition-title">Resist reading these coefficients one by one</p>
+<p>LINC(−1) has a <em>negative</em> coefficient (−0.146). That does <strong>not</strong> mean last quarter's income reduces consumption. In a dynamic model, individual lag coefficients are bits of a jigsaw; only the assembled picture (the long-run coefficient and the dynamic multipliers) has an economic meaning. The note under the table is also honest: the p-values ignore the fact that we searched over 100 models.</p>
+</div>
+<h3 id="step-4-the-bounds-test">Step 4: the bounds test</h3>
+<p><strong>View → Coefficient Diagnostics → Long Run Form and Bounds Test</strong> (the exact menu wording varies a little between EViews versions):</p>
+<div class="highlight"><pre><span></span><code>F-Bounds Test                     Null Hypothesis: No levels relationship
+
+Test Statistic           Value   Signif.     I(0)     I(1)
+
+                                        Asymptotic: n=1000
+F-statistic          13.780907       10%     3.17     4.14
+k                            2        5%     3.79     4.85
+                                    2.5%     4.41     5.52
+                                      1%     5.15     6.36
+
+
+t-Bounds Test                     Null Hypothesis: No levels relationship
+
+Test Statistic           Value   Signif.     I(0)     I(1)
+
+t-statistic          -6.174283       10%    -2.57    -3.21
+                                      5%    -2.86    -3.53
+                                    2.5%    -3.13    -3.80
+                                      1%    -3.43    -4.10
+</code></pre></div>
+<ul>
+<li><strong>F = 13.78</strong>, far above the upper bound at 1% (6.36). We reject "no levels relationship".</li>
+<li><strong>t = −6.17</strong>, beyond the 1% upper bound of −4.10. The speed of adjustment is truly non-zero, so this is not the degenerate case.</li>
+</ul>
+<p>This conclusion holds whether RATE is I(0) or I(1): we are above both fences. That is the whole beauty of the method.</p>
+<h3 id="step-5-long-run-and-error-correction">Step 5: long run and error correction</h3>
+<p>The same view shows the conditional ECM and the long-run (levels) equation:</p>
+<div class="highlight"><pre><span></span><code>Conditional Error Correction Regression
+
+Variable                Coefficient   Std. Error  t-Statistic    Prob.
+
+C                          0.102707     0.028269     3.633253   0.0004
+LCONS(-1)*                -0.301856     0.048889    -6.174283   0.0000
+LINC(-1)                   0.270605     0.043618     6.204005   0.0000
+RATE**                    -0.002237     0.000980    -2.281872   0.0244
+D(LCONS(-1))               0.244195     0.065882     3.706535   0.0003
+D(LINC)                    0.416900     0.062074     6.716231   0.0000
+
+  * p-value incompatible with t-Bounds distribution.
+  ** Variable interpreted as Z = Z(-1) + D(Z).
+
+
+Levels Equation
+Case 3: Unrestricted Constant and No Trend
+
+Variable                Coefficient   Std. Error  t-Statistic    Prob.
+
+LINC                       0.896470     0.005776   155.202294   0.0000
+RATE                      -0.007410     0.003354    -2.209271   0.0292
+
+EC = LCONS - (0.8965*LINC -0.0074*RATE )
+</code></pre></div>
+<p>Notice how the long-run coefficients come out of the conditional ECM: <span class="arithmatex">\(0.270605 / 0.301856 = 0.8965\)</span> for income. That is just <span class="arithmatex">\(\theta = \delta_1 / (-\rho)\)</span>. The <code>RATE**</code> line means RATE enters as its current level, because the selected model has no lags of it.</p>
+<p><strong>Reading the levels equation:</strong></p>
+<ul>
+<li><strong>Income elasticity 0.90</strong> (true value 0.90). In the long run, a 10% rise in income raises consumption by about 9%. The standard error is tiny, because long-run relationships between I(1) variables are estimated with great precision.</li>
+<li><strong>Interest rate −0.0074</strong> (p = 0.03). A real interest rate one percentage point higher means about 0.74% less consumption in the long run, as families save more. My true value was −0.012; the data, as always, are noisy.</li>
+</ul>
+<p>The <strong>error-correction form</strong> (in EViews, the <strong>Error Correction Form</strong> view next to the bounds test):</p>
+<div class="highlight"><pre><span></span><code>ECM Regression
+Case 3: Unrestricted Constant and No Trend
+
+Variable                Coefficient   Std. Error  t-Statistic    Prob.
+
+C                          0.108036     0.016181     6.676565   0.0000
+D(LCONS(-1))               0.247354     0.061652     4.012109   0.0001
+D(LINC)                    0.429009     0.060723     7.064967   0.0000
+CointEq(-1)*              -0.318692     0.048060    -6.631073   0.0000
+
+R-squared                  0.595959    Mean dependent var          0.011240
+Adjusted R-squared         0.585137    S.D. dependent var          0.011826
+S.E. of regression         0.007617    Akaike info criterion      -6.882937
+Sum squared resid          0.006498    Schwarz criterion          -6.787986
+Log likelihood           403.210341    Hannan-Quinn criter.       -6.844392
+Durbin-Watson stat         1.907950
+
+* p-value incompatible with t-Bounds distribution.
+</code></pre></div>
+<ul>
+<li><strong>CointEq(−1) = −0.319</strong>: about <strong>32% of any gap</strong> between consumption and its long-run level closes each quarter. The half-life is <span class="arithmatex">\(\ln 0.5 / \ln(1 - 0.319) \approx 1.8\)</span> quarters, so about half of a shock to consumption is gone in under six months.</li>
+<li><strong>D(LINC) = 0.43</strong>: in the very quarter a pay rise arrives, consumption rises by 0.43% for each 1% of income. That is Lakshmi's family deciding not to buy the car yet.</li>
+<li><strong>D(LCONS(−1)) = 0.25</strong>: momentum. A quarter of rising spending tends to be followed by another.</li>
+</ul>
+<p>Put the pieces together and you can trace the whole echo, the <strong>dynamic multiplier</strong>:</p>
+<p><img alt="Dynamic multiplier: 0.42 on impact, 0.88 after four quarters, 0.90 in the long run" src="ardl_echo.png" /></p>
+<p>A permanent 1% rise in income raises consumption by 0.42% at once, 0.66% after one quarter, 0.79% after two, and 0.88% after a year. After that the echo has almost died away, at the long-run value of 0.90.</p>
+<h3 id="step-6-is-the-model-healthy">Step 6: is the model healthy?</h3>
+<p>The ARDL is an OLS regression, so the usual residual checks apply (<strong>View → Residual Diagnostics</strong>):</p>
+<div class="highlight"><pre><span></span><code>Breusch-Godfrey Serial Correlation LM Test:
+Null hypothesis: No serial correlation at up to 2 lags
+
+F-statistic         0.000408    Prob. F(2,108)          0.9996
+Obs*R-squared       0.000877    Prob. Chi-Square(2)     0.9996
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Heteroskedasticity Test: Breusch-Pagan-Godfrey
+Null hypothesis: Homoskedasticity
+
+F-statistic             0.263984    Prob. F(5,110)          0.9318
+Obs*R-squared           1.375413    Prob. Chi-Square(5)     0.9270
+Scaled explained SS     1.188257    Prob. Chi-Square(5)     0.9460
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serial correlation (Breusch-Godfrey, 2 lags)</td>
+<td>p = 1.00</td>
+<td>None. Essential: with a lagged dependent variable, autocorrelated errors would make OLS <strong>biased</strong>, not just inefficient</td>
+</tr>
+<tr>
+<td>Heteroskedasticity (Breusch-Pagan-Godfrey)</td>
+<td>p = 0.93</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Normality (Jarque-Bera)</td>
+<td>JB = 0.81, p = 0.67</td>
+<td>Fine</td>
+</tr>
+<tr>
+<td>Stability (CUSUM)</td>
+<td>Stays inside the 5% corridor</td>
+<td>Stable</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="CUSUM stays well within the 5% bands" src="ardl_cusum.png" /></p>
+<p>A side note: the Durbin-Watson statistic (1.995) looks perfect, but as <a href="autocorrelation.html">Residuals That Remember Yesterday</a> warned, DW is not valid with a lagged dependent variable. Trust Breusch-Godfrey here.</p>
+<h2 id="five-ways-to-get-ardl-wrong">Five ways to get ARDL wrong</h2>
+<ol>
+<li><strong>Feeding it an I(2) variable.</strong> The bounds are not valid. Price <em>levels</em> are sometimes I(2); inflation rarely is.</li>
+<li><strong>Choosing the case without thinking.</strong> Case 3 suits most trending data, but say why you chose it.</li>
+<li><strong>Too many lags in a short sample.</strong> With 30 annual observations, four lags of three variables eats your degrees of freedom. Many published "results" are artefacts of this.</li>
+<li><strong>Ignoring structural breaks.</strong> A policy change can look like the absence of a long-run relationship. Look at the picture first (see <a href="structural-breaks-unit-roots.html">The Road with a Step</a>).</li>
+<li><strong>Calling it causality.</strong> The bounds test finds a long-run <em>relationship</em>. It doesn't tell you which variable drives which.</li>
+</ol>
+<h2 id="the-lesson">The lesson</h2>
+<p>Economic life has memory: today's choices carry yesterday's habits and respond to news slowly. An ARDL model captures that echo with nothing more than OLS and some lags, then lets you read off three things: the short-run reaction, the long-run effect and the speed of adjustment. And the bounds test, built in Cambridge by a professor from Shiraz and a former English literature student, frees you from having to win the unit root guessing game first.</p>
+<div class="admonition question">
+<p class="admonition-title">Something to think about</p>
+<p>Our interest-rate effect was estimated at −0.0074, but the true value was −0.012. Its 95% confidence interval is roughly −0.014 to −0.001. If you were advising Swarnapur's government on how much a rate cut would raise household spending, how would you report this number, and what would you tell them about its uncertainty? Leave your answer in the comments.</p>
+</div>
+</article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      All data on this blog are simulated for teaching purposes.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.top", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="bundle.d7400e89.min.js"></script>
+      
+        <script src="mathjax.js"></script>
+      
+        <script src="tex-mml-svg.js"></script>
+      
+    
+  </body>
+</html>

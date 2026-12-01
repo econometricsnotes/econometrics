@@ -203,3 +203,48 @@ equation eq5brho.ls res5b res5b(-1)
 scalar rho5b = eq5brho.@coefs(1)
 equation eq5bco.ls (demand-rho5b*demand(-1)) c (temp-rho5b*temp(-1))
 equation eq5bar.ls demand c temp ar(1)
+
+' ================= Part IV: Long-run relationships =================
+' ---------------- Part IV, Chapter 1: ARDL and the bounds test ----------------
+pagecreate(page=p17) q 1995q1 2024q4
+import(type=excel) %xl range="P17_ardl" @freq q 1995q1
+freeze(adf17_lcons) lcons.uroot(adf, trend, info=sic)
+freeze(adf17_linc) linc.uroot(adf, trend, info=sic)
+freeze(adf17_rate) rate.uroot(adf, const, info=sic)
+equation eq17.ardl(deplags=4, reglags=4) lcons linc rate
+' Bounds test, long-run (levels) equation and ECM: open EQ17 and use
+' View -> Coefficient Diagnostics -> Long Run Form and Bounds Test
+' (and the Error Correction Form view). Menu names vary a little by version.
+' The selected ARDL(2,1,0) as a plain OLS regression, for residual diagnostics:
+smpl 1996q1 2024q4
+equation eq17ls.ls lcons lcons(-1) lcons(-2) linc linc(-1) rate c
+freeze(bg17) eq17ls.auto(2)
+freeze(bp17) eq17ls.hettest(type=bpg)
+freeze(cusum17) eq17ls.rls(q)
+smpl @all
+
+' ---------------- Part IV, Chapter 2: NARDL, rockets and feathers ----------------
+pagecreate(page=p18) m 2005m01 2024m12
+import(type=excel) %xl range="P18_nardl" @freq m 2005m01
+' POS and NEG are already in the sheet. To build them yourself:
+series dpos18 = 0
+series dneg18 = 0
+smpl @first+1 @last
+dpos18 = @recode(d(loil)>0, d(loil), 0)
+dneg18 = @recode(d(loil)<0, d(loil), 0)
+smpl @all
+series pos_check = @cumsum(dpos18)
+series neg_check = @cumsum(dneg18)
+freeze(adf18_petrol) lpetrol.uroot(adf, trend, info=sic)
+freeze(adf18_oil) loil.uroot(adf, trend, info=sic)
+smpl 2005m05 2024m12
+equation eq18sym.ls d(lpetrol) c lpetrol(-1) loil(-1) d(lpetrol(-1)) d(loil)
+equation eq18.ls d(lpetrol) c lpetrol(-1) pos(-1) neg(-1) d(lpetrol(-1)) d(pos) d(neg)
+freeze(bounds18) eq18.wald c(2)=0, c(3)=0, c(4)=0
+freeze(lrpos18) eq18.wald -c(3)/c(2)=0
+freeze(lrneg18) eq18.wald -c(4)/c(2)=0
+freeze(lrsym18) eq18.wald -c(3)/c(2)=-c(4)/c(2)
+freeze(srsym18) eq18.wald c(6)=c(7)
+freeze(bg18) eq18.auto(2)
+freeze(bp18) eq18.hettest(type=bpg)
+smpl @all
